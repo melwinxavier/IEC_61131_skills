@@ -1,0 +1,15 @@
+---
+description: Meta-skill. Decompose a high-level PLC / CODESYS request ("build a pump controller", "audit my project", "package as library v0.3") into the right sequence of specialized skill calls from the 22-skill catalog, with hand-off contracts and R11/R18 caveats surfaced. Returns a workflow plan; `execute` mode drives it end-to-end. Use as the entry point when the request needs more than one underlying skill.
+globs: **/*.st,**/*.scl,**/*.iecst,**/*.exp,**/tests/scenarios/*.yml,**/LIBRARY.yml,**/PUBLIC.yml,**/CHANGELOG.md
+alwaysApply: false
+---
+
+See `.agents/skills/iec-orchestrator/SKILL.md` and the 8 canonical
+workflow recipes in
+`.agents/skills/iec-orchestrator/references/workflow-recipes.md`.
+
+This skill is **portable across Claude Code, OpenAI Codex, Cursor,
+and OpenCode** — same recipes, four tool-specific entry points.
+Recipes respect the dependency graph in
+`docs/phase2-skill-catalog.md` §2.1 and surface R11 / R18 caveats
+when the plan would invoke a gated step.

@@ -18,6 +18,7 @@ This file is the source of truth for project-wide rules. Skill bodies, subagent 
 - `docs/phase5-evaluator-loop.md` — Phase 5 v0.1.0: 18th skill `iec-evaluator` shipped (SKILL.md + evaluation-rubric.md + repair-loop.md). Runnable repair loop gated on R11 closure; design holds independently.
 - `docs/phase6-tool-shims-and-deferred-skills.md` — Phase 6 v0.1.0: 20 Cursor `.mdc` shims, Copilot root+path-scoped instructions, OpenCode subagent for evaluator, `iec-st-generator` runnable example, two new skills (`iec-motion-control`, `iec-hardware-abstraction`). Catalog grew 18 → 20.
 - `docs/phase7-packaging-and-deterministic-surface.md` — Phase 7 v0.1.0: final two skills shipped — `iec-library-packaging` and `iec-deterministic-execution`. Catalog reaches **22 skills**. ULTRA PLAN catalog work complete; only Phase-4 runtime closure remains.
+- **Post-plan addition** (2026-05-14): `iec-orchestrator` — meta-skill (23rd) that decomposes high-level requests into sequenced calls through the 22 specialized skills. Deployed across all four AI tools — Claude Code (native), Codex (native), Cursor (`.cursor/rules/iec-orchestrator.mdc`), OpenCode (`.opencode/subagents/iec-orchestrator.md` planner subagent). Eight canonical workflow recipes in `iec-orchestrator/references/workflow-recipes.md`.
 
 ---
 
@@ -143,7 +144,7 @@ IEC_61131_skills/
 │   ├── phase1-skill-architectures.md
 │   ├── phase2-skill-catalog.md
 │   └── ...
-├── .agents/skills/                      ← canonical skills (22)
+├── .agents/skills/                      ← canonical skills (23)
 │   ├── iec-fb-architect/                  (foundation)
 │   ├── iec-naming-conventions/            (foundation)
 │   ├── iec-st-generator/                  (language)
@@ -165,8 +166,9 @@ IEC_61131_skills/
 │   ├── iec-motion-control/                (advanced; Phase 6)
 │   ├── iec-hardware-abstraction/          (architecture; Phase 6)
 │   ├── iec-library-packaging/             (release; Phase 7)
-│   └── iec-deterministic-execution/       (cross-cutting auditor; Phase 7)
-├── .cursor/rules/                       ← 22 .mdc shims (Phase 6/7)
+│   ├── iec-deterministic-execution/       (cross-cutting auditor; Phase 7)
+│   └── iec-orchestrator/                  (meta; cross-tool — Claude Code / Codex / Cursor / OpenCode)
+├── .cursor/rules/                       ← 23 .mdc shims (Phase 6/7 + orchestrator)
 ├── .github/                             ← copilot-instructions.md + path-scoped (Phase 6)
 ├── .opencode/subagents/                 ← evaluator subagent (Phase 6)
 ├── examples/                            ← 8 runnable example folders
