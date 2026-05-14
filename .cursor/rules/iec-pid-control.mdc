@@ -1,0 +1,9 @@
+---
+description: Generate PID Function Blocks with anti-windup (back-calculation), bumpless transfer Manual/Auto, output limits, derivative on PV (not error), feedforward hooks, and tuning recommendations (Z-N, Cohen-Coon, Lambda).
+globs: **/*.st,**/*.scl,**/*.iecst,**/*.exp
+alwaysApply: false
+---
+
+See `.agents/skills/iec-pid-control/SKILL.md` and the velocity-form math
+/ anti-windup / bumpless-transfer / tuning tables in
+`.agents/skills/iec-pid-control/references/pid-tuning.md`.

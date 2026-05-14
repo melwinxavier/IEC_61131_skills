@@ -1,0 +1,9 @@
+---
+description: Generate Ladder Diagram (LD) POUs and networks from a logical specification. Use for relay-logic-style PLC code where maintenance staff read LD natively. Push back for arithmetic / state machines (use ST / SFC instead).
+globs: **/*.st,**/*.scl,**/*.iecst,**/*.exp
+alwaysApply: false
+---
+
+See `.agents/skills/iec-ld-generator/SKILL.md` and the rung patterns in
+`.agents/skills/iec-ld-generator/references/ld-idioms.md`. R18 caveat applies
+(PLCopenXML body round-trip pending verification).

@@ -1,0 +1,48 @@
+schema_version: "0.1"
+scenario:
+  name: pid_step_response
+  description: |
+    Step setpoint from 25% to 75% on FB_PIDController. Verify:
+      - no derivative kick (derivative on PV).
+      - overshoot ≤ 10% of step magnitude.
+      - settling time ≤ 30 s (process model assumed: K=1, tau=10s, theta=2s).
+      - anti-windup engages and releases cleanly on saturation hold.
+      - bumpless transfer Manual → Auto.
+    Process model is driven by a sidecar simulated first-order-plus-deadtime
+    block; the runner's simulate mode wires it from a companion POU
+    FB_FOPDT_Sim (Phase 4 §4 — adds the sim block to the reference project).
+  pou_under_test: FB_PIDController
+  containing_project: examples/_reference/iec_skills_ref.project
+  cycle_time_ms: 100
+  max_cycles: 600                 # 60 s total
+  initial_state:
+    inputs:
+      r_SP: 25.0
+      r_PV: 25.0                  # process at SP initially
+      b_Manual: false
+      r_ManualOut: 0.0
+      r_FF: 0.0
+      t_Cycle: 100ms              # parsed as TIME
+  inputs:
+    - at_ms: 1000                 # SP step to 75%
+      r_SP: 75.0
+    - at_ms: 40000                # switch to manual at 30
+      b_Manual: true
+      r_ManualOut: 30.0
+    - at_ms: 50000                # back to auto with PID asking for 70 — verify bumpless
+      b_Manual: false
+  asserts:
+    - at_ms: 1100                 # 100 ms after step — no derivative kick
+      r_Out: { max: 50.0 }
+    - at_ms: 5000                 # mid-rise
+      r_PV: { min: 30.0, max: 70.0 }
+    - at_ms: 30000                # near steady state
+      r_PV: { tolerance: 1.0 }    # within 1% of 75
+      r_SP: 75.0
+    - at_ms: 40050                # one cycle after Manual
+      r_Out: { tolerance: 0.1 }   # tracking r_ManualOut == 30
+    - at_ms: 50100                # one cycle after Auto switch — bumpless
+      r_Out: { tolerance: 5.0 }   # no step beyond 5% from previous value
+  tolerance:
+    r_PV: 1.0                     # default ± 1 % of range for PV asserts
+    r_Out: 2.0

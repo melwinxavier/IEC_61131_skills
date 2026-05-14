@@ -1,0 +1,8 @@
+---
+description: Generate Instruction List (IL) bodies for legacy POU maintenance only. IL was deprecated in IEC 61131-3 3rd edition (2013). Emits a deprecation warning before generation; embeds a deprecation header in every emitted POU.
+globs: **/*.st,**/*.scl,**/*.iecst,**/*.exp
+alwaysApply: false
+---
+
+See `.agents/skills/iec-il-generator/SKILL.md` and the deprecation /
+accumulator notes in `.agents/skills/iec-il-generator/references/il-deprecation.md`.

@@ -1,0 +1,8 @@
+---
+description: Produce idiomatic Structured Text for procedures, functions, and methods inside POUs. Bounded loops, epsilon comparisons, explicit fault outputs, no GOTO without justification.
+globs: **/*.st,**/*.scl,**/*.iecst,**/*.exp
+alwaysApply: false
+---
+
+See `.agents/skills/iec-st-generator/SKILL.md` and the idiom catalogue
+in `.agents/skills/iec-st-generator/references/st-idioms.md`.

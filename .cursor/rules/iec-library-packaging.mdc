@@ -1,0 +1,11 @@
+---
+description: Package reusable POUs as a versioned CODESYS library (.library) with semver, dependency pinning, public-vs-internal API discipline, deprecation policy, and pre-flight compile against a canonical consumer.
+globs: **/*.st,**/*.scl,**/*.iecst,**/*.exp,**/LIBRARY.yml,**/PUBLIC.yml,**/CHANGELOG.md
+alwaysApply: false
+---
+
+See `.agents/skills/iec-library-packaging/SKILL.md`, the semver +
+dependency-pin matrix in
+`.agents/skills/iec-library-packaging/references/semver-rules.md`,
+and the LIBRARY.yml / PUBLIC.yml / CHANGELOG.md templates in
+`.agents/skills/iec-library-packaging/references/library-manifest-template.md`.

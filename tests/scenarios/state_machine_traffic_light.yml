@@ -1,0 +1,46 @@
+schema_version: "0.1"
+scenario:
+  name: state_machine_traffic_light
+  description: |
+    Walk every phase of the traffic light state machine (FB_TrafficLight from
+    examples/iec-state-machine/) — verifying entry-edge actions, per-state
+    timeouts, and the manual-override hook.
+  pou_under_test: FB_TrafficLight
+  containing_project: examples/_reference/iec_skills_ref.project
+  cycle_time_ms: 50
+  max_cycles: 2400              # 2 minutes at 50 ms
+  initial_state:
+    inputs:
+      i_Enable: false
+      i_PedCallEdge: false
+      i_OperatorForceFault: false
+  inputs:
+    - at_ms: 0
+      i_Enable: true
+    - at_ms: 30000              # mid-cycle pedestrian call
+      i_PedCallEdge: true
+    - at_ms: 30050
+      i_PedCallEdge: false
+    - at_ms: 90000              # forced fault
+      i_OperatorForceFault: true
+    - at_ms: 90050
+      i_OperatorForceFault: false
+  asserts:
+    - at_ms: 1000
+      currentState: NS_Green
+    - at_ms: 30100              # pedestrian call honoured at next transition
+      currentState: NS_Green
+    - at_ms: 90100
+      currentState: Faulted
+      b_InFault: true
+  coverage:
+    pou: FB_TrafficLight
+    state_enum: E_TrafficLightState
+    expected_states_visited: [Idle, NS_Green, NS_Yellow, EW_Green, EW_Yellow, Faulted]
+    expected_transitions_fired:
+      - { from: Idle, to: NS_Green }
+      - { from: NS_Green, to: NS_Yellow }
+      - { from: NS_Yellow, to: EW_Green }
+      - { from: EW_Green, to: EW_Yellow }
+      - { from: EW_Yellow, to: NS_Green }
+      - { from: NS_Green, to: Faulted }

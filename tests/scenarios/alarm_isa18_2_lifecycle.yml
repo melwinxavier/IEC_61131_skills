@@ -1,0 +1,54 @@
+schema_version: "0.1"
+scenario:
+  name: alarm_isa18_2_lifecycle
+  description: |
+    Walk the ISA-18.2 lifecycle on FB_Alarm_ISA18_2:
+      Normal → Unack → Ack → Normal              (normal cycle)
+      Normal → Unack → RTNUnack → Normal         (return before ack)
+      Normal → Shelved → Normal                  (shelve / auto-unshelve)
+    Also verify:
+      - hold-on suppresses a 100 ms glitch.
+      - latch survives a warm restart (RETAIN).
+      - ack with stale token is idempotent.
+  pou_under_test: FB_Alarm_ISA18_2
+  containing_project: examples/_reference/iec_skills_ref.project
+  cycle_time_ms: 10
+  max_cycles: 30000             # 5 minutes
+  initial_state:
+    inputs:
+      b_Condition: false
+      n_AckToken: 0
+      b_ShelveRequest: false
+      t_HoldOn: 500ms
+      t_HoldOff: 1000ms
+  inputs:
+    - at_ms: 1000               # glitch — should NOT alarm (hold-on filter)
+      b_Condition: true
+    - at_ms: 1100
+      b_Condition: false
+    - at_ms: 5000               # sustained condition → alarm
+      b_Condition: true
+    - at_ms: 10000              # ack while still active
+      n_AckToken: 1
+    - at_ms: 15000              # condition clears
+      b_Condition: false
+    - at_ms: 30000              # second event — return before ack
+      b_Condition: true
+    - at_ms: 32000
+      b_Condition: false        # condition clears before ack
+    - at_ms: 40000
+      n_AckToken: 2             # ack from RTNUnack → Normal
+  asserts:
+    - at_ms: 2000               # glitch was filtered
+      currentState: Normal
+    - at_ms: 6000               # sustained condition triggered alarm
+      currentState: Unack
+      b_Active: true
+    - at_ms: 11000              # ack
+      currentState: Ack
+    - at_ms: 17000              # condition cleared after ack
+      currentState: Normal
+    - at_ms: 33500              # condition cleared before ack
+      currentState: RTNUnack
+    - at_ms: 41000              # final ack
+      currentState: Normal

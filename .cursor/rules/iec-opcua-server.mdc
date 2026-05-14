@@ -1,0 +1,9 @@
+---
+description: Expose POUs to OPC-UA clients via CODESYS OPC-UA Server (or consume as client). Hierarchical namespace, Basic256Sha256 default for production, certificate persistence, subscription status-code handling.
+globs: **/*.st,**/*.scl,**/*.iecst,**/*.exp
+alwaysApply: false
+---
+
+See `.agents/skills/iec-opcua-server/SKILL.md` and the security-policy
+ladder / cert lifecycle / namespace organization in
+`.agents/skills/iec-opcua-server/references/opcua-security.md`.

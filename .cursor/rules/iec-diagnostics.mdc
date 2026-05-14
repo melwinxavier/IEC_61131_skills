@@ -1,0 +1,9 @@
+---
+description: Generate diagnostic FBs — heartbeat, watchdog, scan-time monitor, runtime stats, fault history ring buffer with RETAIN/PERSISTENT handling. Consumed by iec-alarm-handler and the comms skills.
+globs: **/*.st,**/*.scl,**/*.iecst,**/*.exp
+alwaysApply: false
+---
+
+See `.agents/skills/iec-diagnostics/SKILL.md` and the watchdog /
+ring-buffer / RETAIN-vs-PERSISTENT matrix in
+`.agents/skills/iec-diagnostics/references/diagnostic-patterns.md`.

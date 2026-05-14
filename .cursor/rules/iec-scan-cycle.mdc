@@ -1,0 +1,9 @@
+---
+description: Analyze project for scan-cycle bloat (unbounded loops, blocking calls, large array copies, scan-cycle work that should be edge-triggered) and propose refactors with measured impact. Static analysis only.
+globs: **/*.st,**/*.scl,**/*.iecst,**/*.exp
+alwaysApply: false
+---
+
+See `.agents/skills/iec-scan-cycle/SKILL.md` and the anti-pattern
+catalogue with before/after refactors in
+`.agents/skills/iec-scan-cycle/references/scan-anti-patterns.md`.

@@ -1,0 +1,50 @@
+schema_version: "0.1"
+scenario:
+  name: st_generator_ramp
+  description: |
+    Verify FB_RampGen (examples/iec-st-generator/):
+      - Step setpoint 0 → 100 with rate 50/s and cycle 100 ms reaches
+        setpoint in ~2 s, monotonic, no overshoot.
+      - Mid-ramp reversal (setpoint changes 100 → 50 at 1.0 s) reverses
+        direction within 1 scan without jump.
+      - r_RampRate <= 0 jumps to setpoint immediately.
+      - b_Reset rising edge resets r_Output to r_Initial; ramp resumes.
+  pou_under_test: FB_RampGen
+  containing_project: examples/_reference/iec_skills_ref.project
+  cycle_time_ms: 100
+  max_cycles: 60
+  initial_state:
+    inputs:
+      r_Setpoint: 0.0
+      r_RampRate: 50.0
+      t_Cycle: 100ms
+      b_Reset: false
+      r_Initial: 0.0
+  inputs:
+    - at_ms: 100              # step setpoint to 100
+      r_Setpoint: 100.0
+    - at_ms: 1000             # mid-ramp reversal
+      r_Setpoint: 50.0
+    - at_ms: 3000             # rate-disabled case
+      r_RampRate: 0.0
+      r_Setpoint: 25.0
+    - at_ms: 4000             # restore rate, reset
+      r_RampRate: 50.0
+      b_Reset: true
+    - at_ms: 4100
+      b_Reset: false
+  asserts:
+    - at_ms: 200              # 100 ms after first step, one r_Step applied (~5.0)
+      r_Output: { tolerance: 0.5 }
+    - at_ms: 1000             # at reversal, r_Output should be ~45 (50/s * 0.9s + ...)
+      r_Output: { min: 40.0, max: 50.0 }
+    - at_ms: 2000             # post-reversal — converging on 50.0
+      r_Output: { tolerance: 1.0 }
+      b_AtSetpoint: true
+    - at_ms: 3100             # rate disabled: jumped to 25 immediately
+      r_Output: 25.0
+      b_AtSetpoint: true
+    - at_ms: 4200             # after reset: output is r_Initial (0.0), ramping again
+      r_Output: { max: 5.0 }
+  tolerance:
+    r_Output: 1.0             # default ± 1 unit

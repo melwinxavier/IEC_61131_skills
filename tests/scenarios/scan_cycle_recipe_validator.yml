@@ -1,0 +1,53 @@
+schema_version: "0.1"
+scenario:
+  name: scan_cycle_recipe_validator
+  description: |
+    Verify the iec-scan-cycle before/after refactor preserves behaviour
+    while reducing per-scan cost:
+
+      Stage 1: hold recipe steady — _before computes every scan,
+               _after computes zero times (after the initial boot tick).
+      Stage 2: change n_RecipeID — both compute; b_RecipeCorrupt matches.
+      Stage 3: tamper a single byte — _before flags within 1 scan,
+               _after flags within t_BgInterval (30 s).
+
+    Behaviour-preservation asserts (the "after" must match "before" at
+    every scan where "before" would have computed) and scan-time-cost
+    asserts (n_ValidationsTotal_after << n_ValidationsTotal_before) are
+    both surfaced.
+  pou_under_test: FB_RecipeValidator   # tested in both _before and _after variants
+  containing_project: examples/_reference/iec_skills_ref.project
+  cycle_time_ms: 10
+  max_cycles: 4000                 # 40 s — long enough to see one background tick
+  initial_state:
+    inputs:
+      n_RecipeID: 1
+      n_CrcExpected: 0x12345678    # placeholder; the runner fills the real CRC at scan 0
+      b_RecipeReloaded: false
+      t_BgInterval: 30s
+  inputs:
+    - at_ms: 100
+      b_RecipeReloaded: true       # one-shot
+    - at_ms: 110
+      b_RecipeReloaded: false
+    - at_ms: 20000                 # mid-run, change recipe
+      n_RecipeID: 2
+    - at_ms: 25000                 # tamper a single byte (the runner picks index 512)
+      "arr_RecipeData[512]": 0xFF
+  asserts:
+    - at_ms: 200                   # boot scan — both have computed once
+      "after.b_RecipeCorrupt": false
+      "before.b_RecipeCorrupt": false
+    - at_ms: 10000                 # idle; _after has not re-computed
+      "after.n_ValidationsTotal": { max: 2 }       # at most: boot + maybe one bg
+      "before.n_ValidationsTotal": { min: 900 }    # ~1000 = 10 s / 10 ms
+    - at_ms: 20100                 # after recipe change
+      "after.b_RecipeCorrupt": false
+      "before.b_RecipeCorrupt": false
+    - at_ms: 25100                 # right after tamper — _before flags fast
+      "before.b_RecipeCorrupt": true
+    - at_ms: 56000                 # within t_BgInterval (30 s) of the tamper
+      "after.b_RecipeCorrupt": true
+  tolerance:
+    "after.n_ValidationsTotal": 1
+    "before.n_ValidationsTotal": 50

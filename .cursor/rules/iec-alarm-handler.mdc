@@ -1,0 +1,9 @@
+---
+description: Implement alarm latching, acknowledgment, suppression, group alarms, and HMI integration following ISA-18.2 lifecycle states (Normal, Unack, Ack, RTNUnack, Shelved, OOS).
+globs: **/*.st,**/*.scl,**/*.iecst,**/*.exp
+alwaysApply: false
+---
+
+See `.agents/skills/iec-alarm-handler/SKILL.md` and the full ISA-18.2
+lifecycle / suppression / ack-token notes in
+`.agents/skills/iec-alarm-handler/references/isa-18-2-lifecycle.md`.

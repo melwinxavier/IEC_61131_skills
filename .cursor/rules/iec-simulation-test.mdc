@@ -1,0 +1,10 @@
+---
+description: Run benchmark scenarios against PLC code in CODESYS simulation mode (or a real PLC), assert outputs, and produce a pass/fail report. Foundation for the Phase 5 evaluator loop. R11 caveat — simulate mode pending external driver.
+globs: **/*.st,**/*.scl,**/*.iecst,**/*.exp,**/tests/scenarios/*.yml
+alwaysApply: false
+---
+
+See `.agents/skills/iec-simulation-test/SKILL.md` and the YAML schema /
+R11 caveat / harness plan in
+`.agents/skills/iec-simulation-test/references/scenario-format.md`.
+Runner skeleton at `tests/runners/scenario_runner.py`.

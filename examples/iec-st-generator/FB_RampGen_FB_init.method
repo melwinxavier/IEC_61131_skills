@@ -1,0 +1,19 @@
+(*
+    Method:   FB_RampGen.FB_init
+    Purpose:  Seed r_Output to r_Initial so cycle-1 behaviour is defined.
+    Determinism: invoked once at instance creation by the runtime.
+*)
+METHOD FB_init : BOOL
+VAR_INPUT
+    bInitRetains : BOOL;            (* TRUE on cold boot — RETAIN/PERSISTENT zeroed *)
+    bInCopyCode  : BOOL;            (* TRUE during online change — preserve state *)
+END_VAR
+
+IF bInitRetains AND NOT bInCopyCode THEN
+    (* WHY: cold boot. r_Initial input may not yet be wired; seed to 0.0 as the
+       documented safe default. Caller overrides by writing r_Initial before
+       the first scan invokes the FB body. *)
+    r_Output := 0.0;
+END_IF
+
+FB_init := TRUE;

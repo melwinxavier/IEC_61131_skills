@@ -1,0 +1,9 @@
+---
+description: Generate FBD POUs as graphical signal-flow networks of function blocks and IEC operators with explicit connections, named instances, and explicit feedback storage.
+globs: **/*.st,**/*.scl,**/*.iecst,**/*.exp
+alwaysApply: false
+---
+
+See `.agents/skills/iec-fbd-generator/SKILL.md` and the network patterns
+in `.agents/skills/iec-fbd-generator/references/fbd-idioms.md`. R18 caveat
+applies (PLCopenXML body round-trip pending verification).

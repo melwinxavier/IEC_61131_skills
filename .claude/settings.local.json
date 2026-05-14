@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:www.npmjs.com)",
+      "WebFetch(domain:github.com)",
+      "PowerShell(claude *)",
+      "PowerShell(Test-Path *)",
+      "PowerShell(npm *)",
+      "PowerShell(Get-Command *)",
+      "PowerShell(Get-ChildItem \"C:\\\\Users\\\\melxav\\\\AppData\\\\Roaming\\\\npm\" | Select-Object Name; \"---\"; Get-ChildItem \"C:\\\\Users\\\\melxav\\\\AppData\\\\Roaming\\\\npm\\\\node_modules\\\\@codesys\\\\mcp-toolkit\" -ErrorAction SilentlyContinue | Select-Object Name; \"---PACKAGE.JSON BIN---\"; \\(Get-Content \"C:\\\\Users\\\\melxav\\\\AppData\\\\Roaming\\\\npm\\\\node_modules\\\\@codesys\\\\mcp-toolkit\\\\package.json\" -Raw | ConvertFrom-Json\\).bin)",
+      "PowerShell(Get-ChildItem \"C:\\\\Users\\\\melxav\\\\AppData\\\\Roaming\\\\npm\\\\node_modules\\\\@codesys\\\\mcp-toolkit\" -Force | Select-Object Name; \"---BIN ENTRIES---\"; \\(Get-Content \"C:\\\\Users\\\\melxav\\\\AppData\\\\Roaming\\\\npm\\\\node_modules\\\\@codesys\\\\mcp-toolkit\\\\package.json\" -Raw | ConvertFrom-Json\\).bin)",
+      "PowerShell(& \"C:\\\\Users\\\\melxav\\\\AppData\\\\Roaming\\\\npm\\\\codesys-mcp-tool.cmd\" --help 2>&1)",
+      "WebFetch(domain:docs.claude.com)",
+      "WebFetch(domain:agents.md)",
+      "WebFetch(domain:docs.cursor.com)",
+      "WebFetch(domain:cursor.com)",
+      "WebFetch(domain:opencode.ai)",
+      "WebFetch(domain:docs.github.com)",
+      "WebFetch(domain:developers.openai.com)",
+      "WebFetch(domain:geminicli.com)",
+      "WebFetch(domain:code.visualstudio.com)",
+      "WebFetch(domain:aider.chat)",
+      "WebFetch(domain:docs.continue.dev)"
+    ]
+  }
+}

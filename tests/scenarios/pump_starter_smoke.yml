@@ -1,0 +1,65 @@
+schema_version: "0.1"
+scenario:
+  name: pump_starter_smoke
+  description: |
+    Smoke test FB_PumpStarter (examples/iec-fb-architect/) — verifies the
+    canonical FB checklist behaviour:
+      - Start command latches q_PumpRun.
+      - Stop command clears it.
+      - Overload condition latches a fault that requires explicit reset.
+      - Output is held at last-good with b_DataStale flag if the upstream
+        speed-feedback drops out (R18-friendly: pure-ST FB).
+  pou_under_test: FB_PumpStarter
+  containing_project: examples/_reference/iec_skills_ref.project
+  cycle_time_ms: 50
+  max_cycles: 600              # 30 s
+  initial_state:
+    inputs:
+      i_Start: false
+      i_Stop: false
+      i_OverloadOK: true
+      r_SpeedFeedback_rpm: 0.0
+      b_SpeedSignalValid: true
+      i_FaultResetEdge: false
+  inputs:
+    - at_ms: 1000
+      i_Start: true
+    - at_ms: 1100              # one-scan latch is enough; release start
+      i_Start: false
+    - at_ms: 1100              # simulate speed coming up
+      r_SpeedFeedback_rpm: 1500.0
+    - at_ms: 8000              # speed sensor drops out
+      b_SpeedSignalValid: false
+    - at_ms: 10000             # signal recovers
+      b_SpeedSignalValid: true
+    - at_ms: 15000             # operator stop
+      i_Stop: true
+    - at_ms: 15050
+      i_Stop: false
+    - at_ms: 20000             # restart
+      i_Start: true
+    - at_ms: 20050
+      i_Start: false
+    - at_ms: 23000             # overload trip
+      i_OverloadOK: false
+    - at_ms: 25000             # clear overload, then reset
+      i_OverloadOK: true
+      i_FaultResetEdge: true
+    - at_ms: 25050
+      i_FaultResetEdge: false
+  asserts:
+    - at_ms: 1100
+      q_PumpRun: true
+    - at_ms: 8100              # comms drop: held last-good, stale flag up
+      q_PumpRun: true
+      b_DataStale: true
+    - at_ms: 10100             # signal recovered
+      b_DataStale: false
+    - at_ms: 15100
+      q_PumpRun: false
+    - at_ms: 23100             # overload trip
+      q_PumpRun: false
+      b_FaultOverload: true
+    - at_ms: 26000             # reset cleared the fault
+      b_FaultOverload: false
+      q_PumpRun: false         # but still off until next Start

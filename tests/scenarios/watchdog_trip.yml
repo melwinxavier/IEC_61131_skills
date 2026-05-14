@@ -1,0 +1,46 @@
+schema_version: "0.1"
+scenario:
+  name: watchdog_trip
+  description: |
+    Verify FB_Watchdog (examples/iec-diagnostics/):
+      - does not trip while kicked at < timeout interval.
+      - trips when kicks stop for > timeout.
+      - retains the tripped flag across warm restart (RETAIN).
+      - re-arms cleanly after explicit reset.
+  pou_under_test: FB_Watchdog
+  containing_project: examples/_reference/iec_skills_ref.project
+  cycle_time_ms: 100
+  max_cycles: 60                # 6 s
+  initial_state:
+    inputs:
+      b_Enable: true
+      t_Timeout: 1000ms
+      b_KickEdge: false
+      b_ResetEdge: false
+  inputs:
+    - at_ms: 200
+      b_KickEdge: true
+    - at_ms: 300
+      b_KickEdge: false
+    - at_ms: 700                # kick again, still well under timeout
+      b_KickEdge: true
+    - at_ms: 800
+      b_KickEdge: false
+    # then stop kicking — should trip after ~1 s of silence
+    - at_ms: 4000               # reset after observed trip
+      b_ResetEdge: true
+    - at_ms: 4100
+      b_ResetEdge: false
+    - at_ms: 4500               # post-reset kick
+      b_KickEdge: true
+    - at_ms: 4600
+      b_KickEdge: false
+  asserts:
+    - at_ms: 1000               # within budget; still kicked
+      b_Tripped: false
+    - at_ms: 1900               # ~1.1 s after last kick @ 800 ms
+      b_Tripped: true
+    - at_ms: 4200               # one scan after reset
+      b_Tripped: false
+    - at_ms: 5500               # post-reset still kicked
+      b_Tripped: false

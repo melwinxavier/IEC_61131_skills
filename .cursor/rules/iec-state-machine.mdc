@@ -1,0 +1,9 @@
+---
+description: Implement deterministic state machines as ST CASE constructs (default) or SFC, with per-state timeouts, fault states, manual-override hooks, and bumpless-restart behaviour.
+globs: **/*.st,**/*.scl,**/*.iecst,**/*.exp
+alwaysApply: false
+---
+
+See `.agents/skills/iec-state-machine/SKILL.md` and the CASE templates /
+transition-matrix / bumpless-restart patterns in
+`.agents/skills/iec-state-machine/references/state-patterns.md`.

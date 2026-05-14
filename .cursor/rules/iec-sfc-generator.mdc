@@ -1,0 +1,9 @@
+---
+description: Generate Sequential Function Chart (SFC) POUs with steps, transitions, action qualifiers (N/P/S/R/L/D/SD/DS/SL), and parallel/selective branches. Use for graphical sequential logic with parallel branches.
+globs: **/*.st,**/*.scl,**/*.iecst,**/*.exp
+alwaysApply: false
+---
+
+See `.agents/skills/iec-sfc-generator/SKILL.md` and the qualifier catalogue
+in `.agents/skills/iec-sfc-generator/references/sfc-action-qualifiers.md`.
+R18 caveat applies.

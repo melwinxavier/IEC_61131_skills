@@ -1,0 +1,10 @@
+---
+description: Express interlocks as deterministic boolean logic with fail-safe defaults, dual-channel cross-check, and explicit reset. ADVISORY only — not SIL/PL certified per AGENTS.md safety scope.
+globs: **/*.st,**/*.scl,**/*.iecst,**/*.exp
+alwaysApply: false
+---
+
+See `.agents/skills/iec-safety-interlock/SKILL.md` and the canonical
+disclaimer in
+`.agents/skills/iec-safety-interlock/references/safety-disclaimer.md`.
+Every emitted POU carries the disclaimer header.

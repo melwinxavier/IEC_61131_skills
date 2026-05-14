@@ -1,0 +1,9 @@
+---
+description: Design IEC 61131-3 Function Blocks and POUs with sound interfaces, encapsulation, and deterministic scan-cycle execution. Foundation skill — invoked first when creating any new FB, Program, or Function.
+globs: **/*.st,**/*.scl,**/*.iecst,**/*.exp
+alwaysApply: false
+---
+
+See `.agents/skills/iec-fb-architect/SKILL.md` for the canonical body
+(agentskills.io spec) and `.agents/skills/iec-fb-architect/references/fb-design-checklist.md`
+for the interface/determinism/review checklist.

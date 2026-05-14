@@ -1,0 +1,9 @@
+---
+description: Implement Modbus TCP / RTU as client or server with register mapping, polling, retry, comms watchdog, and explicit endianness handling. Wraps the CODESYS Modbus libraries.
+globs: **/*.st,**/*.scl,**/*.iecst,**/*.exp
+alwaysApply: false
+---
+
+See `.agents/skills/iec-modbus-client/SKILL.md` and the word-order
+matrix / register-map template / device quirks in
+`.agents/skills/iec-modbus-client/references/modbus-endianness.md`.

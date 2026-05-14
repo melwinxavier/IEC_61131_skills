@@ -1,0 +1,9 @@
+---
+description: Generate CFC POUs — CODESYS's grid-free FBD variant — for control-loop topologies and signal-flow networks. CFC is a CODESYS extension, not standard IEC 61131-3; useful for cascaded loops with explicit execution-order tags.
+globs: **/*.st,**/*.scl,**/*.iecst,**/*.exp
+alwaysApply: false
+---
+
+See `.agents/skills/iec-cfc-generator/SKILL.md` and the execution-order /
+feedback-box patterns in `.agents/skills/iec-cfc-generator/references/cfc-idioms.md`.
+R18 caveat applies.

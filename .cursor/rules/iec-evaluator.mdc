@@ -1,0 +1,11 @@
+---
+description: Score generated POUs against a 10-criteria rubric (correctness, reliability, safety, maintainability, reusability, readability, robustness, performance, modularity, agent-compatibility) and drive a repair loop until ≥9/10 or budget exhausted.
+globs: **/*.st,**/*.scl,**/*.iecst,**/*.exp,**/tests/scenarios/*.yml
+alwaysApply: false
+---
+
+See `.agents/skills/iec-evaluator/SKILL.md`, the 10-criterion rubric at
+`.agents/skills/iec-evaluator/references/evaluation-rubric.md`, and
+the repair-loop algorithm + 30-class catalogue at
+`.agents/skills/iec-evaluator/references/repair-loop.md`. Runnable form
+gated on R11 (`docs/phase4-experiments-and-reference-project.md` §3).

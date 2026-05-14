@@ -1,0 +1,68 @@
+schema_version: "0.1"
+scenario:
+  name: safety_press_guard
+  description: |
+    Walk FB_PressGuard (examples/iec-safety-interlock/) interlocks:
+      - All inputs satisfied → b_Permit TRUE.
+      - Gate opens during run → b_Permit FALSE within 1 scan.
+      - Light curtain breaks → b_Permit FALSE; cause attributed correctly.
+      - Dual-channel mismatch latches a fault until manual reset.
+      - E-stop drops → b_Permit FALSE (highest priority).
+
+    ADVISORY: this scenario tests the FB's logical behaviour. It does not
+    constitute SIL/PL validation. See
+    iec-safety-interlock/references/safety-disclaimer.md.
+  pou_under_test: FB_PressGuard
+  containing_project: examples/_reference/iec_skills_ref.project
+  cycle_time_ms: 10
+  max_cycles: 2000              # 20 s
+  initial_state:
+    inputs:
+      i_GateClosed_ChA: true
+      i_GateClosed_ChB: true
+      i_LightCurtainClear: true
+      i_EStopOK: true
+      i_OperatorResetEdge: false
+  inputs:
+    - at_ms: 1000               # gate opens
+      i_GateClosed_ChA: false
+      i_GateClosed_ChB: false
+    - at_ms: 2000               # gate closes; reset to clear
+      i_GateClosed_ChA: true
+      i_GateClosed_ChB: true
+      i_OperatorResetEdge: true
+    - at_ms: 2100
+      i_OperatorResetEdge: false
+    - at_ms: 4000               # light curtain break
+      i_LightCurtainClear: false
+    - at_ms: 5000               # restore + reset
+      i_LightCurtainClear: true
+      i_OperatorResetEdge: true
+    - at_ms: 5100
+      i_OperatorResetEdge: false
+    - at_ms: 7000               # dual-channel mismatch
+      i_GateClosed_ChA: false   # ChA opens; ChB still claims closed
+    - at_ms: 9000               # restore both; reset
+      i_GateClosed_ChA: true
+      i_OperatorResetEdge: true
+    - at_ms: 9100
+      i_OperatorResetEdge: false
+    - at_ms: 12000              # e-stop
+      i_EStopOK: false
+  asserts:
+    - at_ms: 100                # initial steady state
+      b_Permit: true
+    - at_ms: 1050               # gate opened
+      b_Permit: false
+      s_InhibitReason: "Gate open"
+    - at_ms: 3000               # after reset post-gate
+      b_Permit: true
+    - at_ms: 4050               # light curtain broken
+      b_Permit: false
+      s_InhibitReason: "Light curtain broken"
+    - at_ms: 7050               # dual-channel mismatch
+      b_Permit: false
+      b_FaultDualMismatch: true
+    - at_ms: 12050              # e-stop wins
+      b_Permit: false
+      s_InhibitReason: "E-stop"

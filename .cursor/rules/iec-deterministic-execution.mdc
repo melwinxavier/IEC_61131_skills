@@ -1,0 +1,10 @@
+---
+description: Cross-cutting auditor for deterministic execution. Walks a POU or project and reports every violation of determinism rules (recursion, unbounded loops, FP equality, dynamic memory, blocking calls, multi-write outputs, evaluation-order dependencies, RETAIN without warm-cold split) with severity, owning skill, and routed suggested fix.
+globs: **/*.st,**/*.scl,**/*.iecst,**/*.exp
+alwaysApply: false
+---
+
+See `.agents/skills/iec-deterministic-execution/SKILL.md` and the
+consolidated 20-pattern catalogue + severity rules + owning-skill
+routing table + report format in
+`.agents/skills/iec-deterministic-execution/references/determinism-audit.md`.

@@ -1,0 +1,8 @@
+---
+description: Enforce IEC 61131-3 naming standards across POUs, variables, methods, and tags. Hungarian-prefix variant by default; alternative conventions and exceptions supported. Use for lint, rename, and pre-PR review.
+globs: **/*.st,**/*.scl,**/*.iecst,**/*.exp
+alwaysApply: false
+---
+
+See `.agents/skills/iec-naming-conventions/SKILL.md` and the prefix/suffix
+table in `.agents/skills/iec-naming-conventions/references/conventions-table.md`.

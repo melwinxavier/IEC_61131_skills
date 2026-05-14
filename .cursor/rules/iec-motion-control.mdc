@@ -1,0 +1,9 @@
+---
+description: Generate motion-control logic on PLCopen Motion Control Part 1 (MC_Power, MC_MoveAbsolute, etc.) with the standardized axis state model. Vendor-portable by default; vendor extensions (SoftMotion / TF5000 / ACOPOS / PacDrive) gated behind references.
+globs: **/*.st,**/*.scl,**/*.iecst,**/*.exp
+alwaysApply: false
+---
+
+See `.agents/skills/iec-motion-control/SKILL.md` and the axis state
+model + buffer modes + vendor variance matrix in
+`.agents/skills/iec-motion-control/references/motion-state-model.md`.

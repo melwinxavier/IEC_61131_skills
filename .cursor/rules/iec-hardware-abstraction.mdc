@@ -1,0 +1,10 @@
+---
+description: Build a HAL between physical I/O (vendor / fieldbus / direct-mapped) and application logic. One HAL implementation per hardware variant; engineering-side struct is the variant-invariant contract. Decouples application from hardware.
+globs: **/*.st,**/*.scl,**/*.iecst,**/*.exp
+alwaysApply: false
+---
+
+See `.agents/skills/iec-hardware-abstraction/SKILL.md` and the
+engineering-side struct templates / variant-switch patterns / validity
+conventions in
+`.agents/skills/iec-hardware-abstraction/references/io-mapping-patterns.md`.
